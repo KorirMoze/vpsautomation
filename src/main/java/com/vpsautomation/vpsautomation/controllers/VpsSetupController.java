@@ -2,6 +2,7 @@ package com.vpsautomation.vpsautomation.controllers;
 
 import com.vpsautomation.vpsautomation.Boundary.Requests.VpsSetupRequest;
 import com.vpsautomation.vpsautomation.Boundary.Responses.VpsSetupResponse;
+import com.vpsautomation.vpsautomation.service.VpsSetupService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
