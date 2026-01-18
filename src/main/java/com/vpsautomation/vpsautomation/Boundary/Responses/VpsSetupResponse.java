@@ -1,20 +1,49 @@
 package com.vpsautomation.vpsautomation.Boundary.Responses;
 
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.util.ArrayList;
 import java.util.List;
 
-@Data
-@NoArgsConstructor
 public class VpsSetupResponse {
     private boolean success;
     private String message;
-    private List<String> executionLog = new ArrayList<>();
+    private List<String> executionLog;
 
-    // Custom method stays
+    // Constructor
+    public VpsSetupResponse() {
+        this.executionLog = new ArrayList<>();
+    }
+
+    // Getters
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public List<String> getExecutionLog() {
+        return executionLog;
+    }
+
+    // Setters
+    public void setSuccess(boolean success) {
+        this.success = success;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public void setExecutionLog(List<String> executionLog) {
+        this.executionLog = executionLog;
+    }
+
+    // Helper method to add log entries
     public void addLog(String log) {
+        if (this.executionLog == null) {
+            this.executionLog = new ArrayList<>();
+        }
         this.executionLog.add(log);
     }
 }
